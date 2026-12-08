@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>用 Claude Code 打造全 AI 代理人公司｜總覽</title>
+  <meta name="description" content="以一個 Claude Code 付費帳號，建立由管理者、行銷業務、全端工程師三個 AI 代理人組成的網站製作公司。">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <header class="site-header">
+    <div class="inner">
+      <a class="logo" href="index.html">AI <span>Agent</span> Co.</a>
+      <nav class="site-nav" aria-label="主要導覽">
+        <a href="index.html" aria-current="page">總覽</a>
+        <a href="team.html">人員與職責</a>
+        <a href="architecture.html">Claude Code 架構</a>
+        <a href="workflow.html">每日營運流程</a>
+        <a href="growth.html">免費資源與正向循環</a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero">
+      <span class="eyebrow">一個 Claude Code 帳號起家</span>
+      <h1>用 AI 代理人建立一家<br>「網站製作」小公司</h1>
+      <p class="lead">
+        三個 AI 代理人分工：<b style="color:var(--a)">A 管理者</b>、<b style="color:var(--b)">B 行銷業務</b>、<b style="color:var(--c)">C 全端工程師</b>。
+        先用網路上的免費資源做網站接案，有收入後再買更多 Token，形成「做案 → 收入 → 算力 → 更多案子」的正向循環。
+      </p>
+    </section>
+
+    <div class="callout warn">
+      <strong>先講清楚一件事：公司裡一定要有一個真人</strong>
+      AI 代理人可以規劃、寫文案、寫程式、部署網站，但<b>不能</b>簽合約、開銀行帳戶、收款、開發票、註冊需要身分驗證的帳號，也不該在沒人審核的情況下對外發言。
+      因此本架構把「你（使用者）」放在最上層，擔任<b>負責人 / 董事會</b>：只做核准與金流，其他交給 A、B、C。
+    </div>
+
+    <h2>三分鐘看懂整個系統</h2>
+    <div class="org" aria-label="組織圖">
+      <div class="node role-u" style="--role:var(--u)"><b>你（真人負責人）</b><small>核准、收款、簽約、帳號</small></div>
+      <div class="arrow" aria-hidden="true">▼</div>
+      <div class="node" style="--role:var(--a)"><b>A 管理者</b><small>Claude Code 主對話 + CLAUDE.md</small></div>
+      <div class="arrow" aria-hidden="true">▼ 派工（Task / 子代理人）</div>
+      <div class="row">
+        <div class="node" style="--role:var(--b)"><b>B 行銷業務</b><small>.claude/agents/marketing.md</small></div>
+        <div class="node" style="--role:var(--c)"><b>C 全端工程師</b><small>.claude/agents/engineer.md</small></div>
+      </div>
+    </div>
+
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr><th>公司概念</th><th>在 Claude Code 裡對應的東西</th></tr>
+        </thead>
+        <tbody>
+          <tr><td>公司章程、規範、價目表</td><td><code>CLAUDE.md</code>（每次啟動自動載入）</td></tr>
+          <tr><td>員工</td><td>子代理人 <code>.claude/agents/*.md</code>（各自的角色、可用工具、模型）</td></tr>
+          <tr><td>標準作業程序（SOP）</td><td>技能 <code>.claude/skills/*/SKILL.md</code>，用 <code>/standup</code> 這類指令觸發</td></tr>
+          <tr><td>公司制度、權限</td><td><code>.claude/settings.json</code>（允許 / 禁止的指令、hooks）</td></tr>
+          <tr><td>公司檔案櫃</td><td>專案資料夾 + Git（任務、報告、帳本、客戶網站）</td></tr>
+          <tr><td>外部工具（GitHub、瀏覽器…）</td><td>MCP 伺服器、<code>gh</code>、<code>wrangler</code> 等 CLI</td></tr>
+          <tr><td>排班 / 自動上班</td><td><code>claude -p</code> 無頭模式 + Windows 工作排程器</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <h2>導覽</h2>
+    <div class="grid">
+      <a class="card" href="team.html">
+        <h3>① 人員與職責</h3>
+        <p class="muted">人員組成的檢討、A/B/C 的職責分工、誰能做什麼決定。</p>
+      </a>
+      <a class="card" href="architecture.html">
+        <h3>② Claude Code 架構</h3>
+        <p class="muted">目錄結構、CLAUDE.md、三個代理人的定義檔、技能與權限設定，可直接複製。</p>
+      </a>
+      <a class="card" href="workflow.html">
+        <h3>③ 每日營運流程</h3>
+        <p class="muted">晨會派工、接案流程、審核關卡、自動排程。</p>
+      </a>
+      <a class="card" href="growth.html">
+        <h3>④ 免費資源與正向循環</h3>
+        <p class="muted">零成本工具清單、收費建議、何時升級 Token 方案。</p>
+      </a>
+    </div>
+  </main>
+
+  <footer class="site-footer">AI 代理人公司營運說明 · HTML5 + CSS3 · 2026</footer>
+</body>
+</html>

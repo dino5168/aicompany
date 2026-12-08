@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>每日營運流程｜AI 代理人公司</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <header class="site-header">
+    <div class="inner">
+      <a class="logo" href="index.html">AI <span>Agent</span> Co.</a>
+      <nav class="site-nav" aria-label="主要導覽">
+        <a href="index.html">總覽</a>
+        <a href="team.html">人員與職責</a>
+        <a href="architecture.html">Claude Code 架構</a>
+        <a href="workflow.html" aria-current="page">每日營運流程</a>
+        <a href="growth.html">免費資源與正向循環</a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero">
+      <span class="eyebrow">③ 每日營運流程</span>
+      <h1>你每天只花 20 分鐘，<br>其餘交給 A 派工</h1>
+      <p class="lead">公司的節奏是「A 晨會派工 → B、C 執行 → A 驗收寫日報 → 你核准」。所有交接都透過檔案，任何一天中斷都能接回來。</p>
+    </section>
+
+    <h2>一天的運作</h2>
+    <ol class="steps">
+      <li>
+        <h3>開工：輸入 <code>/standup</code></h3>
+        <p>在公司資料夾執行 <code>claude</code>，輸入 <code>/standup</code>（或由排程自動執行）。A 讀取你的決定與任務清單，選出今天最多 3 件事。</p>
+      </li>
+      <li>
+        <h3>派工：A → B、C</h3>
+        <p>A 呼叫 <code>marketing</code> 與 <code>engineer</code> 子代理人。互不相依的任務（例如 B 寫文案、C 切版）可以同時進行。</p>
+      </li>
+      <li>
+        <h3>執行：B、C 各自在自己的上下文工作</h3>
+        <p>B 產出文案 / 提案到 <code>outbox/</code>；C 產出網站到 <code>sites/</code> 並部署到預覽網址。完成後只回傳簡短摘要。</p>
+      </li>
+      <li>
+        <h3>驗收：A 檢查</h3>
+        <p>依檢查清單驗收（見下方）。不合格附理由退回一次；仍不合格就寫進日報「阻礙」，不無限重做浪費額度。</p>
+      </li>
+      <li>
+        <h3>日報：寫給你</h3>
+        <p>A 寫 <code>company/reports/YYYY-MM-DD.md</code>，最重要的是「待負責人決定」與「待核准草稿」兩區。</p>
+      </li>
+      <li>
+        <h3>核准：你回覆決定</h3>
+        <p>你在 <code>company/board/decisions.md</code> 寫下決定（例如「提案 #3 可發送」「報價改 NT$6,000」），自己發送已核准的訊息、處理收款。明天 A 會讀到。</p>
+      </li>
+    </ol>
+
+    <h2>接案流程（從潛在客戶到收款）</h2>
+    <div class="table-wrap">
+      <table>
+        <thead><tr><th>階段</th><th>負責</th><th>產出檔案</th><th>關卡</th></tr></thead>
+        <tbody>
+          <tr><td>1. 找客戶</td><td style="color:var(--b)">B</td><td><code>leads.md</code></td><td>—</td></tr>
+          <tr><td>2. 提案與報價</td><td style="color:var(--b)">B</td><td><code>outbox/[待核准]提案-xxx.md</code></td><td>🔒 你核准後親自發送</td></tr>
+          <tr><td>3. 成交、收訂金</td><td style="color:var(--u)">你</td><td><code>finance/ledger.md</code>（A 記帳）</td><td>🔒 真人處理金流</td></tr>
+          <tr><td>4. 需求規格</td><td style="color:var(--b)">B</td><td><code>sites/clients/xxx/spec.md</code></td><td>A 檢查完整性</td></tr>
+          <tr><td>5. 開發</td><td style="color:var(--c)">C</td><td>網站原始碼 + 預覽網址</td><td>A 驗收</td></tr>
+          <tr><td>6. 客戶確認</td><td style="color:var(--u)">你</td><td>預覽網址給客戶</td><td>🔒 客戶簽收</td></tr>
+          <tr><td>7. 正式上線、收尾款</td><td style="color:var(--c)">C</td><td>正式網域</td><td>🔒 你核准</td></tr>
+          <tr><td>8. 作品集與模板化</td><td style="color:var(--c)">C</td><td><code>templates/</code>、官網作品頁</td><td>客戶同意才放作品集</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <h2>A 的驗收檢查清單</h2>
+    <div class="grid two">
+      <div class="card role role-b">
+        <h3>文案（B）</h3>
+        <ul>
+          <li>繁體中文、無錯字、無簡體用語</li>
+          <li>沒有捏造的數據、評價、案例</li>
+          <li>有明確的行動呼籲（聯絡、預約）</li>
+          <li>符合客戶規格書的語氣與重點</li>
+        </ul>
+      </div>
+      <div class="card role role-c">
+        <h3>網站（C）</h3>
+        <ul>
+          <li>手機、平板、桌機版面正常</li>
+          <li>所有連結、表單可用</li>
+          <li>title、description、OG、圖片 alt 齊全</li>
+          <li>圖片已壓縮，素材授權有記錄</li>
+          <li>預覽網址可開啟</li>
+        </ul>
+      </div>
+    </div>
+
+    <h2>額度（Token）管理守則</h2>
+    <div class="callout">
+      <strong>額度就是公司的工時</strong>
+      付費帳號有使用上限，用完就要等重置。以下做法可以讓同樣額度做更多事：
+      <ul>
+        <li>每天限定 3 件任務，做完就收工，不閒聊。</li>
+        <li>B、C 用較省的模型；只有規劃與困難問題才用最強模型。</li>
+        <li>長對話用 <code>/compact</code> 壓縮，換任務時用 <code>/clear</code> 開新對話（狀態都在檔案裡，不怕忘）。</li>
+        <li>重複的工作寫成技能與模板，不要每次從頭生成。</li>
+        <li>大量重複的內容（例如 20 篇類似貼文）先做 1 篇讓你確認方向，再批次產生。</li>
+      </ul>
+    </div>
+
+    <h2>第一週行動清單</h2>
+    <ol class="steps">
+      <li><h3>Day 1：建公司</h3><p>照架構頁建立資料夾、CLAUDE.md、兩個子代理人、三個技能。</p></li>
+      <li><h3>Day 2：定位</h3><p>B 研究目標客群與 3 個競品，寫公司定位與價目表草案；你核准。</p></li>
+      <li><h3>Day 3–4：公司官網</h3><p>B 寫文案、C 製作官網並部署到 Cloudflare Pages。</p></li>
+      <li><h3>Day 5：作品集</h3><p>C 做 2–3 個不同產業的範例網站（咖啡廳、工作室、診所），放進官網作品頁。</p></li>
+      <li><h3>Day 6–7：開發客戶</h3><p>B 整理接案平台案件與在地商家名單，寫 5 份提案草稿；你挑選後發送。</p></li>
+    </ol>
+
+    <nav class="pager" aria-label="上下頁">
+      <a href="architecture.html">← Claude Code 架構</a>
+      <a href="growth.html">免費資源與正向循環 →</a>
+    </nav>
+  </main>
+
+  <footer class="site-footer">AI 代理人公司營運說明 · HTML5 + CSS3 · 2026</footer>
+</body>
+</html>

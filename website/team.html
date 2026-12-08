@@ -1,0 +1,142 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>人員與職責｜AI 代理人公司</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <header class="site-header">
+    <div class="inner">
+      <a class="logo" href="index.html">AI <span>Agent</span> Co.</a>
+      <nav class="site-nav" aria-label="主要導覽">
+        <a href="index.html">總覽</a>
+        <a href="team.html" aria-current="page">人員與職責</a>
+        <a href="architecture.html">Claude Code 架構</a>
+        <a href="workflow.html">每日營運流程</a>
+        <a href="growth.html">免費資源與正向循環</a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero">
+      <span class="eyebrow">① 人員與職責</span>
+      <h1>A、B、C 三人組成可行，<br>但要補上三個前提</h1>
+      <p class="lead">「管理者 + 行銷業務 + 全端工程師」剛好涵蓋網站接案的三件事：決定做什麼、把案子找進來、把網站做出來。以下是組成的檢討與正式的職責分派。</p>
+    </section>
+
+    <h2>人員組成檢討</h2>
+    <div class="grid">
+      <div class="card">
+        <h3>✅ 可以照原案</h3>
+        <ul>
+          <li>三個角色對應接案流程，沒有重疊。</li>
+          <li>起步階段案量小，三個角色足夠。</li>
+          <li>角色越少，Token 消耗越少，符合「先省錢」的目標。</li>
+        </ul>
+      </div>
+      <div class="card">
+        <h3>⚠️ 前提 1：要有真人負責人</h3>
+        <p>收款、簽約、開發票、註冊帳號、對外送出提案，法律上都需要真人。由<b>你</b>擔任負責人，AI 只準備「待核准」的文件。</p>
+      </div>
+      <div class="card">
+        <h3>⚠️ 前提 2：三個人共用一份額度</h3>
+        <p>A、B、C 都是同一個 Claude 模型扮演的角色，共用你帳號的使用額度。它們不是 24 小時平行工作的三個員工；<b>額度就是公司的工時</b>，要由 A 控管。</p>
+      </div>
+      <div class="card">
+        <h3>⚠️ 前提 3：品管由 A 兼任</h3>
+        <p>原案沒有 QA。起步期由 A 負責驗收（檢查清單 + 瀏覽器實測），有穩定收入後再新增 <b>D 品管代理人</b>。</p>
+      </div>
+    </div>
+
+    <h2>職責分派</h2>
+    <div class="grid two">
+      <div class="card role role-u">
+        <h3><span class="badge" style="--role:var(--u)">真人</span> 你：負責人 / 董事會</h3>
+        <ul>
+          <li>核准：報價、對外文案、正式上線、任何花錢的事。</li>
+          <li>金流與法務：收款、合約、發票、稅務。</li>
+          <li>帳號：GitHub、Cloudflare、社群帳號、網域註冊。</li>
+          <li>每天花 15–30 分鐘看 A 的日報，在 <code>company/board/</code> 回覆決定。</li>
+        </ul>
+      </div>
+
+      <div class="card role role-a">
+        <h3><span class="badge" style="--role:var(--a)">A</span> 管理者（Claude Code 主對話）</h3>
+        <ul>
+          <li><b>規劃</b>：維護任務清單 <code>company/tasks/backlog.md</code>，排優先順序。</li>
+          <li><b>派工</b>：把任務拆給 B、C 子代理人，寫清楚驗收條件。</li>
+          <li><b>驗收</b>：檢查 B 的文案、C 的網站，不合格退回。</li>
+          <li><b>額度控管</b>：決定今天做什麼、不做什麼，避免額度用完。</li>
+          <li><b>財務記錄</b>：更新 <code>company/finance/ledger.md</code>（收入、支出、Token 花費）。</li>
+          <li><b>日報 / 週報</b>：寫給你看，列出「需要你決定的事」。</li>
+        </ul>
+      </div>
+
+      <div class="card role role-b">
+        <h3><span class="badge" style="--role:var(--b)">B</span> 行銷業務（子代理人）</h3>
+        <ul>
+          <li><b>市場研究</b>：找目標客群（小店、工作室、診所、民宿…）與他們的痛點。</li>
+          <li><b>內容行銷</b>：寫公司官網文案、部落格、社群貼文草稿。</li>
+          <li><b>開發客戶</b>：整理接案平台的案件、撰寫提案與報價草稿。</li>
+          <li><b>客戶需求訪談單</b>：把客戶需求轉成 C 看得懂的規格書。</li>
+          <li><b>限制</b>：只寫草稿，<b>不得</b>自行對外發送；全部放 <code>company/marketing/outbox/</code> 等你核准。</li>
+        </ul>
+      </div>
+
+      <div class="card role role-c">
+        <h3><span class="badge" style="--role:var(--c)">C</span> 全端工程師（子代理人）</h3>
+        <ul>
+          <li><b>公司官網</b>：第一個案子就是自己的網站，同時是作品集。</li>
+          <li><b>客戶網站</b>：依規格書製作，HTML5 / CSS3 起步，需要時用靜態網站產生器。</li>
+          <li><b>模板產品</b>：把做過的網站抽成可重複使用的模板。</li>
+          <li><b>部署與維護</b>：推到 GitHub、部署到 Cloudflare Pages，修 bug。</li>
+          <li><b>限制</b>：不碰 <code>.env</code> 與金鑰；正式網域上線前需 A 驗收、你核准。</li>
+        </ul>
+      </div>
+    </div>
+
+    <h2>權責矩陣（RACI）</h2>
+    <p class="muted">R = 執行、A = 最終負責、C = 諮詢、I = 知會</p>
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr><th>工作</th><th>你</th><th>A 管理者</th><th>B 行銷業務</th><th>C 全端工程</th></tr>
+        </thead>
+        <tbody>
+          <tr><td>訂每週目標</td><td>A</td><td>R</td><td>C</td><td>C</td></tr>
+          <tr><td>找案子、寫提案</td><td>A（核准發送）</td><td>C</td><td>R</td><td>C（估工時）</td></tr>
+          <tr><td>報價</td><td>A</td><td>R</td><td>C</td><td>C</td></tr>
+          <tr><td>需求規格書</td><td>I</td><td>A</td><td>R</td><td>C</td></tr>
+          <tr><td>網站開發</td><td>I</td><td>A（驗收）</td><td>C（文案）</td><td>R</td></tr>
+          <tr><td>正式上線</td><td>A</td><td>R（檢查）</td><td>I</td><td>R（部署）</td></tr>
+          <tr><td>收款、發票</td><td>R / A</td><td>記帳</td><td>I</td><td>I</td></tr>
+          <tr><td>Token 預算</td><td>A</td><td>R</td><td>I</td><td>I</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <h2>日後擴編（有收入後）</h2>
+    <div class="table-wrap">
+      <table>
+        <thead><tr><th>新角色</th><th>何時加入</th><th>做什麼</th></tr></thead>
+        <tbody>
+          <tr><td>D 品管（QA）</td><td>同時有 2 個以上客戶案</td><td>瀏覽器實測、無障礙與 SEO 檢查、跨裝置檢查</td></tr>
+          <tr><td>E 客服維運</td><td>有月費維護客戶</td><td>處理修改需求、每月網站健康報告</td></tr>
+          <tr><td>F 設計師</td><td>客戶要求客製視覺</td><td>配色、版型、圖像素材規劃</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p>新增角色只要多放一個 <code>.claude/agents/xxx.md</code> 檔案，不需改動其他設定。</p>
+
+    <nav class="pager" aria-label="上下頁">
+      <a href="index.html">← 總覽</a>
+      <a href="architecture.html">Claude Code 架構 →</a>
+    </nav>
+  </main>
+
+  <footer class="site-footer">AI 代理人公司營運說明 · HTML5 + CSS3 · 2026</footer>
+</body>
+</html>

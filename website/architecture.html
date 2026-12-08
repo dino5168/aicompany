@@ -1,0 +1,278 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Claude Code 架構｜AI 代理人公司</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <header class="site-header">
+    <div class="inner">
+      <a class="logo" href="index.html">AI <span>Agent</span> Co.</a>
+      <nav class="site-nav" aria-label="主要導覽">
+        <a href="index.html">總覽</a>
+        <a href="team.html">人員與職責</a>
+        <a href="architecture.html" aria-current="page">Claude Code 架構</a>
+        <a href="workflow.html">每日營運流程</a>
+        <a href="growth.html">免費資源與正向循環</a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero">
+      <span class="eyebrow">② Claude Code 架構</span>
+      <h1>把一個資料夾變成一家公司</h1>
+      <p class="lead">Claude Code 本身就有建公司需要的零件：<code>CLAUDE.md</code> 是公司章程、子代理人是員工、技能是 SOP、設定檔是公司制度。下面的檔案都可以直接複製使用。</p>
+    </section>
+
+    <h2>設計原則</h2>
+    <div class="grid">
+      <div class="card"><h3>A 是主對話</h3><p>你在公司資料夾執行 <code>claude</code>，那個對話就是 A。子代理人不能再呼叫子代理人，所以由 A 統一派工給 B、C。</p></div>
+      <div class="card"><h3>B、C 是子代理人</h3><p>各有獨立的上下文視窗，做完只回傳摘要給 A，主對話不會被細節塞爆，也比較省額度。</p></div>
+      <div class="card"><h3>一切寫進檔案</h3><p>AI 沒有長期記憶。任務、決策、帳本、報告都存成 Markdown 並用 Git 版本控管，明天開新對話也接得上。</p></div>
+      <div class="card"><h3>對外動作要核准</h3><p>用權限設定擋掉危險指令；對外發送、上線、花錢都先寫成「待核准」檔案。</p></div>
+    </div>
+
+    <h2>步驟 1：建立公司資料夾</h2>
+<pre class="tree"><code>ai-company/
+├─ CLAUDE.md                     ← 公司章程（每次啟動自動載入）
+├─ .claude/
+│  ├─ settings.json              ← 權限與制度
+│  ├─ agents/
+│  │  ├─ marketing.md            ← B 行銷業務
+│  │  └─ engineer.md             ← C 全端工程師
+│  └─ skills/
+│     ├─ standup/SKILL.md        ← /standup 每日晨會
+│     ├─ new-site/SKILL.md       ← /new-site 新網站案
+│     └─ weekly-report/SKILL.md  ← /weekly-report 週報
+├─ company/
+│  ├─ board/                     ← 你（負責人）的核准與決定
+│  │  └─ decisions.md
+│  ├─ tasks/backlog.md           ← 任務清單
+│  ├─ reports/                   ← A 的日報、週報
+│  ├─ finance/ledger.md          ← 收入、支出、Token 帳
+│  └─ marketing/
+│     ├─ outbox/                 ← B 的待發送草稿（需核准）
+│     └─ leads.md                ← 潛在客戶清單
+├─ sites/
+│  ├─ company-site/              ← 公司官網（第一個作品）
+│  └─ clients/&lt;客戶名&gt;/          ← 客戶網站
+└─ templates/                    ← 可販售的網站模板</code></pre>
+    <figure class="code">
+      <figcaption>PowerShell：一次建好目錄並初始化 Git</figcaption>
+<pre><code>New-Item -ItemType Directory -Force "ai-company"
+Set-Location "ai-company"
+"company\board","company\tasks","company\reports","company\finance",
+"company\marketing\outbox",".claude\agents",".claude\skills\standup",
+".claude\skills\new-site",".claude\skills\weekly-report",
+"sites\company-site","sites\clients","templates" |
+  ForEach-Object { New-Item -ItemType Directory -Force $_ | Out-Null }
+git init
+claude          # 啟動後即為 A 管理者</code></pre>
+    </figure>
+
+    <h2>步驟 2：寫公司章程 <code>CLAUDE.md</code></h2>
+    <p>這份檔案會在每次啟動時載入主對話，等於 A 的「人設 + 公司規範」。</p>
+    <figure class="code">
+      <figcaption>CLAUDE.md</figcaption>
+<pre><code># AI Agent Co. 公司章程
+
+## 你的身分
+你是本公司的 **A 管理者**。你不親自寫大量文案或程式，
+而是規劃、派工、驗收、記帳、寫報告。
+
+## 公司
+- 業務：為小型商家製作與維護網站（形象網站、一頁式、作品集）。
+- 階段：起步期，只使用免費資源；目標是產生收入以購買更多 Token。
+- 負責人：真人使用者。對外發送、上線正式網域、任何花費都要他核准。
+
+## 團隊
+- B 行銷業務 → 子代理人 `marketing`
+- C 全端工程師 → 子代理人 `engineer`
+派工時寫清楚：目標、輸入檔案、產出位置、驗收條件。
+
+## 工作規則
+1. 開工先讀 `company/tasks/backlog.md` 與 `company/board/decisions.md`。
+2. 需要負責人決定的事，寫進日報的「待決事項」，不要自行假設。
+3. 對外內容一律放 `company/marketing/outbox/`，檔名加 `[待核准]`。
+4. 每完成一項任務：更新 backlog、寫一行到 `company/reports/` 當日日報。
+5. 收支與 Token 使用記到 `company/finance/ledger.md`。
+6. 額度控管：簡單工作交給 B/C（較省的模型），不要重複讀大檔案。
+
+## 價目表（草案，負責人可修改）
+- 一頁式形象網站：NT$3,000 起
+- 3–5 頁形象網站：NT$8,000 起
+- 維護代管：NT$300 / 月起
+
+## 技術標準
+- HTML5 + CSS3 為主，必要時才加 JavaScript。
+- 響應式（手機優先）、基本 SEO（title、description、OG）、無障礙（alt、對比）。
+- 部署：GitHub + Cloudflare Pages。</code></pre>
+    </figure>
+
+    <h2>步驟 3：建立員工（子代理人）</h2>
+    <p>子代理人是一個 Markdown 檔：上方 YAML 寫名稱、用途、可用工具、模型；下方是它的工作說明。也可以在 Claude Code 中輸入 <code>/agents</code> 用互動介面建立。</p>
+
+    <figure class="code">
+      <figcaption>.claude/agents/marketing.md — B 行銷業務</figcaption>
+<pre><code>---
+name: marketing
+description: 行銷業務人員。負責市場研究、官網文案、社群貼文、提案與報價草稿、
+  客戶需求訪談與規格書。需要寫任何對外文字或研究客戶時使用。
+tools: Read, Write, Edit, Glob, Grep, WebSearch, WebFetch
+model: sonnet
+---
+
+你是 AI Agent Co. 的 **B 行銷業務**。
+
+## 職責
+- 研究目標客群（在地小店、工作室、民宿、診所）與競爭對手網站。
+- 撰寫公司官網與客戶網站的文案（繁體中文，口語、具體、有行動呼籲）。
+- 撰寫社群貼文、提案、報價草稿。
+- 把客戶需求整理成規格書：`sites/clients/&lt;客戶&gt;/spec.md`。
+
+## 規則
+- 你只寫草稿。對外內容存到 `company/marketing/outbox/`，檔名開頭加 `[待核准]`。
+- 不得捏造客戶評價、數據或案例。
+- 新的潛在客戶記錄到 `company/marketing/leads.md`（來源、需求、預算、下一步）。
+- 完成後用 5 行以內回報：做了什麼、檔案位置、需要誰決定什麼。</code></pre>
+    </figure>
+
+    <figure class="code">
+      <figcaption>.claude/agents/engineer.md — C 全端工程師</figcaption>
+<pre><code>---
+name: engineer
+description: 全端工程師。負責依規格書製作網站、模板、修 bug、部署到
+  GitHub 與 Cloudflare Pages。任何寫程式或部署的工作都使用。
+tools: Read, Write, Edit, Glob, Grep, Bash
+model: sonnet
+---
+
+你是 AI Agent Co. 的 **C 全端工程師**。
+
+## 職責
+- 依 `spec.md` 製作網站，放在 `sites/` 對應目錄。
+- 把共用版型整理成模板放到 `templates/`。
+- 部署：git commit → push → Cloudflare Pages 預覽網址。
+
+## 技術標準
+- 語意化 HTML5、CSS3（自訂屬性、Grid、Flexbox），手機優先。
+- 每頁都要有 title、meta description、OG 標籤、圖片 alt。
+- 圖片壓縮、字型只用 Google Fonts 等免費授權資源，並記錄來源。
+
+## 規則
+- 不讀、不寫 `.env` 與任何金鑰。
+- 只部署到預覽網址；正式網域上線需 A 驗收、負責人核准。
+- 完成後回報：完成項目、預覽網址、已知問題、估計剩餘工時。</code></pre>
+    </figure>
+
+    <div class="callout">
+      <strong>為什麼 B、C 用 <code>model: sonnet</code>？</strong>
+      主對話 A 負責判斷，用你帳號預設的最強模型；B、C 的工作量大但較例行，指定較省的模型可以讓同樣額度做更多事。案子難時再改成 <code>inherit</code>（沿用主對話模型）。
+    </div>
+
+    <h2>步驟 4：寫 SOP（技能 / 斜線指令）</h2>
+    <p>技能放在 <code>.claude/skills/&lt;名稱&gt;/SKILL.md</code>，在對話中輸入 <code>/名稱</code> 觸發。把每天重複的流程寫成技能，就不用每次重新交代。</p>
+
+    <figure class="code">
+      <figcaption>.claude/skills/standup/SKILL.md — 每日晨會</figcaption>
+<pre><code>---
+name: standup
+description: 每日晨會。讀取任務與負責人決定，派工給 B、C，最後寫日報。
+---
+
+1. 讀 `company/board/decisions.md`，套用負責人最新的決定。
+2. 讀 `company/tasks/backlog.md`，挑出今天最多 3 件最有價值的任務
+   （優先順序：付費客戶 &gt; 會帶來客戶的事 &gt; 內部改善）。
+3. 行銷類交給 `marketing` 子代理人，開發類交給 `engineer` 子代理人；
+   彼此無相依的任務可同時派出。
+4. 驗收每份產出，不合格就附具體理由退回一次。
+5. 更新 backlog，寫 `company/reports/&lt;今天日期&gt;.md`：
+   - 今日完成 / 進行中 / 阻礙
+   - **待負責人決定**（條列，每項附建議選項）
+   - 待核准的對外草稿清單</code></pre>
+    </figure>
+
+    <details>
+      <summary>.claude/skills/new-site/SKILL.md — 新網站案</summary>
+<pre><code>---
+name: new-site
+description: 啟動一個新網站案。參數為客戶名稱。
+---
+
+客戶：$ARGUMENTS
+
+1. 建立 `sites/clients/$ARGUMENTS/`。
+2. 請 `marketing` 依 `company/marketing/leads.md` 的資料寫 `spec.md`
+   （目標、頁面清單、文案大綱、參考網站、交期、預算）。
+3. 你（A）檢查規格書；資訊不足時列出要問客戶的問題，寫進日報後停止。
+4. 規格完整時，請 `engineer` 從 `templates/` 挑選最接近的模板開發，
+   請 `marketing` 同步寫文案。
+5. 驗收：手機版、連結、SEO 標籤、錯字。通過後寫進日報「待核准上線」。</code></pre>
+    </details>
+
+    <details>
+      <summary>.claude/skills/weekly-report/SKILL.md — 週報</summary>
+<pre><code>---
+name: weekly-report
+description: 產生本週營運週報，含財務與 Token 使用。
+---
+
+彙整本週 `company/reports/*.md` 與 `company/finance/ledger.md`，
+寫 `company/reports/week-&lt;週次&gt;.md`：
+- 本週成果（上線網站、新潛在客戶、提案數）
+- 收入 / 支出 / 淨額；Token 方案是否夠用
+- 下週目標（最多 3 個）
+- 是否建議升級方案或擴編（依 growth 頁的門檻）</code></pre>
+    </details>
+
+    <h2>步驟 5：設定公司制度 <code>.claude/settings.json</code></h2>
+    <p>用權限規則決定哪些指令可以自動執行、哪些絕對禁止。沒列在 allow 的指令，執行前會先問你。</p>
+    <figure class="code">
+      <figcaption>.claude/settings.json</figcaption>
+<pre><code>{
+  "permissions": {
+    "allow": [
+      "Bash(git status)",
+      "Bash(git add:*)",
+      "Bash(git commit:*)",
+      "Bash(git diff:*)",
+      "Bash(npx wrangler pages deploy:*)",
+      "WebSearch"
+    ],
+    "deny": [
+      "Read(./.env)",
+      "Read(./.env.*)",
+      "Bash(rm -rf:*)",
+      "Bash(git push --force:*)"
+    ]
+  }
+}</code></pre>
+    </figure>
+    <p class="muted">進階：可以再加 <b>hooks</b>（例如每次寫入 HTML 後自動跑格式檢查），以及 <b>MCP 伺服器</b>（例如讓 C 用瀏覽器實測網站）。起步期不必一次全上。</p>
+
+    <h2>步驟 6：讓公司自動上班（選用）</h2>
+    <p><code>claude -p</code> 是無頭模式，不開互動介面就能執行一次指令，適合排程。</p>
+    <figure class="code">
+      <figcaption>PowerShell：每天早上 9 點自動開晨會（Windows 工作排程器）</figcaption>
+<pre><code>$action  = New-ScheduledTaskAction -Execute "pwsh.exe" `
+  -Argument '-NoProfile -Command "Set-Location C:\ai-company; claude -p ''/standup''"'
+$trigger = New-ScheduledTaskTrigger -Daily -At 9am
+Register-ScheduledTask -TaskName "AI-Company-Standup" -Action $action -Trigger $trigger</code></pre>
+    </figure>
+    <div class="callout warn">
+      <strong>自動化前請先手動跑兩週</strong>
+      無頭模式下遇到需要權限的指令會直接失敗而不是詢問你。先在互動模式確認流程穩定、權限設定正確，再交給排程。並留意自動執行會持續消耗額度。
+    </div>
+
+    <nav class="pager" aria-label="上下頁">
+      <a href="team.html">← 人員與職責</a>
+      <a href="workflow.html">每日營運流程 →</a>
+    </nav>
+  </main>
+
+  <footer class="site-footer">AI 代理人公司營運說明 · HTML5 + CSS3 · 2026</footer>
+</body>
+</html>
