@@ -257,8 +257,10 @@ description: 產生本週營運週報，含財務與 Token 使用。
     <p><code>claude -p</code> 是無頭模式，不開互動介面就能執行一次指令，適合排程。</p>
     <figure class="code">
       <figcaption>PowerShell：每天早上 9 點自動開晨會（Windows 工作排程器）</figcaption>
-<pre><code>$action  = New-ScheduledTaskAction -Execute "pwsh.exe" `
-  -Argument '-NoProfile -Command "Set-Location C:\ai-company; claude -p ''/standup''"'
+<pre><code>$company = "C:\0-研發\99-知識庫\99-AI代理人\ai-company"   # 公司資料夾的實際位置
+$action  = New-ScheduledTaskAction -Execute "pwsh.exe" `
+  -Argument '-NoProfile -Command "claude -p ''/standup''"' `
+  -WorkingDirectory $company
 $trigger = New-ScheduledTaskTrigger -Daily -At 9am
 Register-ScheduledTask -TaskName "AI-Company-Standup" -Action $action -Trigger $trigger</code></pre>
     </figure>
